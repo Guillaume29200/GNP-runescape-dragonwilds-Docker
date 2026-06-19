@@ -1,0 +1,37 @@
+services:
+  dragonwilds:
+    image: slymer29/gnp-runescape-dragonwilds:latest
+    container_name: gnp-runescape-dragonwilds
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+    ports:
+      - "7777:7777/udp"
+      - "7778:7778/udp"
+      - "27015:27015/udp"
+
+    environment:
+      GNP_TZ: "Europe/Paris"
+      GNP_PUID: "1000"
+      GNP_PGID: "1000"
+
+      GNP_STEAM_APP_ID: "4019830"
+      GNP_STEAM_USER: "anonymous"
+      GNP_GAME_UPDATE: "true"
+      GNP_VALIDATE_FILES: "false"
+
+      # ⚠️ OBLIGATOIRE : Player ID en jeu (bas du menu Paramètres). Sans lui, pas de démarrage.
+      GNP_OWNER_ID: ""
+      GNP_SERVER_NAME: "Mon serveur Dragonwilds"
+      GNP_WORLD_NAME: "Mon Monde"
+      GNP_ADMIN_PASSWORD: "changeme"
+      GNP_WORLD_PASSWORD: ""
+
+      GNP_GAME_PORT: "7777"
+      GNP_QUERY_PORT: "27015"
+      GNP_EXTRA_ARGS: ""
+
+    volumes:
+      - ./data/steam:/opt/steamcmd
+      - ./data/server:/opt/games/server
+      - ./data/config:/opt/games/config
